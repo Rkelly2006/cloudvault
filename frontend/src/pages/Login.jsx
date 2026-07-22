@@ -27,7 +27,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen grid place-items-center px-4 bg-mesh-light dark:bg-mesh-dark">
+    <div className="min-h-screen grid place-items-center px-4 bg-app-light dark:bg-app-dark">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

@@ -29,7 +29,7 @@ const features = [
 export default function Landing() {
   const token = useAuthStore((s) => s.token);
   return (
-    <div className="min-h-screen bg-mesh-light dark:bg-mesh-dark">
+    <div className="min-h-screen bg-app-light dark:bg-app-dark">
       <nav className="px-6 lg:px-12 py-5 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-pink-500 grid place-items-center text-white shadow">

@@ -22,7 +22,7 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div className="min-h-screen grid place-items-center px-4 bg-mesh-light dark:bg-mesh-dark">
+    <div className="min-h-screen grid place-items-center px-4 bg-app-light dark:bg-app-dark">
       <div className="card p-8 w-full max-w-md">
         <h1 className="text-2xl font-bold">Forgot password?</h1>
         <p className="text-sm text-slate-500 mt-1">

@@ -4,10 +4,19 @@
 
 :root {
   --scrollbar-bg: transparent;
-  --scrollbar-thumb: rgba(100, 116, 139, 0.4);
+  --scrollbar-thumb: rgba(100, 116, 139, 0.35);
+}
+.dark {
+  --scrollbar-thumb: rgba(148, 163, 184, 0.28);
 }
 
-html { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+html {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  @apply text-slate-900 dark:text-slate-100;
+}
 
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -18,34 +27,76 @@ html { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
   border: 2px solid transparent;
   background-clip: padding-box;
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.6); background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.55); background-clip: padding-box; }
 
 @layer components {
+  /* ---- Surfaces ---------------------------------------------------- */
   .glass {
-    @apply bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl border border-white/40 dark:border-white/10;
+    @apply bg-white/75 dark:bg-slate-900/70 backdrop-blur-xl border border-white/60 dark:border-white/10;
   }
+  /* Pure-white card on the lavender wash; soft radius + diffuse shadow. */
   .card {
-    @apply bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/60 dark:border-slate-800;
+    @apply bg-white dark:bg-slate-900 rounded-2xl shadow-soft border border-slate-200/70 dark:border-slate-800;
   }
+  .card-lg {
+    @apply bg-white dark:bg-slate-900 rounded-3xl shadow-soft border border-slate-200/70 dark:border-slate-800;
+  }
+
+  /* ---- Buttons (pill-shaped) --------------------------------------- */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full font-medium
+           transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
   }
   .btn-primary {
-    @apply btn bg-brand-600 hover:bg-brand-700 text-white shadow-sm shadow-brand-600/20;
+    @apply btn bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white shadow-lift
+           hover:-translate-y-px;
   }
   .btn-ghost {
-    @apply btn hover:bg-slate-100 dark:hover:bg-slate-800;
+    @apply btn text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800
+           hover:text-slate-900 dark:hover:text-white;
+  }
+  .btn-soft {
+    @apply btn bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300
+           hover:bg-brand-100 dark:hover:bg-brand-500/25;
   }
   .btn-danger {
-    @apply btn bg-red-500 hover:bg-red-600 text-white;
+    @apply btn bg-red-500 hover:bg-red-600 text-white shadow-soft;
   }
+
+  /* ---- Forms -------------------------------------------------------- */
   .input {
-    @apply w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition;
+    @apply w-full px-4 py-2.5 rounded-full border border-slate-200 dark:border-slate-700
+           bg-white dark:bg-slate-900 placeholder:text-slate-400
+           focus:outline-none focus:ring-2 focus:ring-brand-500/60 focus:border-transparent transition;
+  }
+  /* Multi-line / rectangular inputs that shouldn't be pills. */
+  .input-box {
+    @apply input rounded-xl;
   }
   .label {
     @apply block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5;
   }
+
+  /* ---- Bits --------------------------------------------------------- */
   .chip {
     @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+  /* Sidebar nav item — solid indigo pill when active. */
+  .nav-item {
+    @apply flex items-center gap-3 px-3.5 py-2.5 rounded-full text-sm transition-all duration-200;
+  }
+  .nav-item-active {
+    @apply bg-brand-600 text-white font-semibold shadow-lift;
+  }
+  .nav-item-idle {
+    @apply text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800
+           hover:text-slate-900 dark:hover:text-white;
+  }
+  .icon-btn {
+    @apply grid place-items-center w-9 h-9 rounded-full text-slate-500 dark:text-slate-400
+           hover:bg-white dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition;
+  }
+  .skeleton {
+    @apply bg-slate-200/70 dark:bg-slate-800 rounded-2xl animate-pulse;
   }
 }

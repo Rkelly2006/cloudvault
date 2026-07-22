@@ -1,107 +1,49 @@
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
-import { UploadCloud, X, CheckCircle2, Loader2 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import toast from 'react-hot-toast';
-import { uploadFiles } from '../../api/files';
-import { useAuthStore } from '../../store/authStore';
-import { formatBytes } from '../../utils/format';
+import { UploadCloud } from 'lucide-react';
+import { useUpload } from '../../hooks/useUpload';
+import { useUploadStore } from '../../store/uploadStore';
 
+/**
+ * Drop target for uploads. Progress is not rendered here — it goes to the
+ * global UploadProgressWidget so it stays visible while navigating.
+ */
 export default function UploadDropzone({ folderId, onComplete }) {
-  const [progress, setProgress] = useState({}); // filename -> 0-100
-  const [uploading, setUploading] = useState(false);
-  const setUser = useAuthStore((s) => s.setUser);
-  const user = useAuthStore((s) => s.user);
+  const upload = useUpload();
+  const busy = useUploadStore((s) => s.items.some((i) => i.status === 'uploading'));
 
   const onDrop = useCallback(
-    async (accepted) => {
-      if (!accepted.length) return;
-      setUploading(true);
-      const initial = Object.fromEntries(accepted.map((f) => [f.name, 0]));
-      setProgress(initial);
-
-      try {
-        const data = await uploadFiles(accepted, {
-          folderId,
-          onUploadProgress: (e) => {
-            const pct = Math.round((e.loaded * 100) / (e.total || 1));
-            setProgress((p) => Object.fromEntries(Object.keys(p).map((k) => [k, pct])));
-          },
-        });
-        const newSize = accepted.reduce((s, f) => s + f.size, 0);
-        if (user) setUser({ ...user, storageUsedBytes: (user.storageUsedBytes || 0) + newSize });
-        const dupCount = data.results.filter((r) => r.duplicate).length;
-        if (dupCount > 0) toast(`Detected ${dupCount} duplicate file(s) — skipped re-upload.`);
-        toast.success(`${accepted.length} file(s) uploaded`);
-        onComplete?.(data.results);
-      } catch (err) {
-        toast.error(err.response?.data?.message || 'Upload failed');
-      } finally {
-        setUploading(false);
-        setTimeout(() => setProgress({}), 1200);
-      }
-    },
-    [folderId, onComplete, user, setUser]
+    (accepted) => upload(accepted, { folderId, onComplete }),
+    [upload, folderId, onComplete]
   );
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     multiple: true,
-    disabled: uploading,
+    disabled: busy,
   });
 
   return (
-    <div className="card p-6">
-      <div
-        {...getRootProps()}
-        className={`border-2 border-dashed rounded-2xl p-10 text-center transition-colors cursor-pointer ${
-          isDragActive
-            ? 'border-brand-500 bg-brand-50/50 dark:bg-brand-500/10'
-            : 'border-slate-300 dark:border-slate-700 hover:border-brand-400'
-        }`}
-      >
-        <input {...getInputProps()} />
-        <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-brand-500 to-pink-500 grid place-items-center text-white mb-4">
-          <UploadCloud className="w-7 h-7" />
-        </div>
-        <p className="font-semibold">
-          {isDragActive ? 'Drop files to upload' : 'Drag files here or click to upload'}
-        </p>
-        <p className="text-sm text-slate-500 mt-1">
-          Multiple files supported. Duplicate detection runs automatically.
-        </p>
+    <div
+      {...getRootProps()}
+      className={`rounded-3xl border-2 border-dashed px-6 py-8 text-center transition-colors ${
+        busy ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'
+      } ${
+        isDragActive
+          ? 'border-brand-500 bg-brand-50/70 dark:bg-brand-500/10'
+          : 'border-slate-300 dark:border-slate-700 bg-white/50 dark:bg-slate-900/40 hover:border-brand-400 hover:bg-white/80 dark:hover:bg-slate-900/60'
+      }`}
+    >
+      <input {...getInputProps()} />
+      <div className="w-12 h-12 mx-auto rounded-full bg-brand-600 grid place-items-center text-white shadow-lift mb-3">
+        <UploadCloud className="w-5 h-5" />
       </div>
-
-      <AnimatePresence>
-        {Object.entries(progress).length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="mt-4 space-y-2"
-          >
-            {Object.entries(progress).map(([name, pct]) => (
-              <div key={name} className="flex items-center gap-3">
-                {pct < 100 ? (
-                  <Loader2 className="w-4 h-4 animate-spin text-brand-500" />
-                ) : (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                )}
-                <div className="flex-1">
-                  <div className="text-sm truncate">{name}</div>
-                  <div className="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mt-1">
-                    <div
-                      className="h-full bg-gradient-to-r from-brand-500 to-pink-500 transition-all"
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                </div>
-                <div className="text-xs text-slate-500 w-10 text-right">{pct}%</div>
-              </div>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <p className="font-semibold text-sm">
+        {isDragActive ? 'Drop files to upload' : 'Drag files here or click to upload'}
+      </p>
+      <p className="text-xs text-slate-500 mt-1">
+        Multiple files supported · duplicates are detected automatically
+      </p>
     </div>
   );
 }

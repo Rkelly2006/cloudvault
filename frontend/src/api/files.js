@@ -5,7 +5,7 @@ export const getStats = () => api.get('/files/stats').then((r) => r.data);
 export const getRecommendations = () => api.get('/files/recommendations').then((r) => r.data);
 export const smartSearch = (q) => api.get('/files/search', { params: { q } }).then((r) => r.data);
 
-export const uploadFiles = (files, { folderId, onUploadProgress } = {}) => {
+export const uploadFiles = (files, { folderId, onUploadProgress, signal } = {}) => {
   const form = new FormData();
   files.forEach((f) => form.append('files', f));
   if (folderId) form.append('folderId', folderId);
@@ -13,6 +13,7 @@ export const uploadFiles = (files, { folderId, onUploadProgress } = {}) => {
     .post('/files', form, {
       headers: { 'Content-Type': 'multipart/form-data' },
       onUploadProgress,
+      signal,
     })
     .then((r) => r.data);
 };

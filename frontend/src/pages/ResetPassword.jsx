@@ -25,7 +25,7 @@ export default function ResetPassword() {
   };
 
   return (
-    <div className="min-h-screen grid place-items-center px-4 bg-mesh-light dark:bg-mesh-dark">
+    <div className="min-h-screen grid place-items-center px-4 bg-app-light dark:bg-app-dark">
       <div className="card p-8 w-full max-w-md">
         <h1 className="text-2xl font-bold">Reset your password</h1>
         <form onSubmit={submit} className="space-y-4 mt-6">

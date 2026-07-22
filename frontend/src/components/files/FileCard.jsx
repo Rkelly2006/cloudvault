@@ -1,126 +1,164 @@
-import { useState } from 'react';
-import {
-  Download,
-  Share2,
-  Star,
-  Trash2,
-  MoreVertical,
-  FileText,
-  Image as ImageIcon,
-  Video,
-  Music,
-  Archive,
-  Code,
-  File as FileIcon,
-} from 'lucide-react';
-import { motion } from 'framer-motion';
-import { formatBytes, timeAgo, CATEGORY_COLORS } from '../../utils/format';
+import { useEffect, useRef, useState } from 'react';
+import { Download, Share2, Star, Trash2, MoreVertical } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { formatBytes } from '../../utils/format';
+import { fileMeta, fileStamp } from '../../utils/fileMeta';
 
-const ICONS = {
-  image: ImageIcon,
-  video: Video,
-  pdf: FileText,
-  document: FileText,
-  audio: Music,
-  archive: Archive,
-  code: Code,
-  other: FileIcon,
-};
+function ActionMenu({ file, onShare, onDelete, onStar, onDownload }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
 
-export default function FileCard({ file, onShare, onDelete, onStar, onDownload, onClick }) {
-  const Icon = ICONS[file.category] || FileIcon;
-  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e) => {
+      if (!ref.current?.contains(e.target)) setOpen(false);
+    };
+    window.addEventListener('click', close);
+    return () => window.removeEventListener('click', close);
+  }, [open]);
+
+  const act = (fn) => (e) => {
+    e.stopPropagation();
+    setOpen(false);
+    fn?.(file);
+  };
+
+  const rows = [
+    { label: file.isStarred ? 'Remove star' : 'Add star', icon: Star, fn: onStar },
+    { label: 'Share', icon: Share2, fn: onShare },
+    { label: 'Download', icon: Download, fn: onDownload },
+    { label: 'Delete', icon: Trash2, fn: onDelete, danger: true },
+  ];
+
+  return (
+    <div className="relative shrink-0" ref={ref}>
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpen((v) => !v);
+        }}
+        className="icon-btn w-8 h-8 hover:bg-slate-100 dark:hover:bg-slate-800"
+        aria-label="File actions"
+      >
+        <MoreVertical className="w-4 h-4" />
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: -4 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ duration: 0.12 }}
+            className="absolute right-0 top-9 z-20 w-44 card p-1.5"
+          >
+            {rows.map(({ label, icon: Icon, fn, danger }) => (
+              <button
+                key={label}
+                onClick={act(fn)}
+                className={`w-full text-left px-3 py-2 rounded-xl text-sm flex items-center gap-2.5 hover:bg-slate-50 dark:hover:bg-slate-800 ${
+                  danger ? 'text-red-600 dark:text-red-400' : ''
+                }`}
+              >
+                <Icon
+                  className={`w-4 h-4 ${
+                    label === 'Remove star' ? 'fill-amber-400 text-amber-400' : ''
+                  }`}
+                />
+                {label}
+              </button>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/** Soft circular badge — shows a real thumbnail for images, else a type icon. */
+function TypeBadge({ file, meta, size = 'w-11 h-11' }) {
+  const Icon = meta.icon;
+  if (file.thumbnailUrl && file.category === 'image') {
+    return (
+      <img
+        src={file.thumbnailUrl}
+        alt=""
+        className={`${size} rounded-full object-cover shrink-0`}
+      />
+    );
+  }
+  return (
+    <span className={`${size} rounded-full grid place-items-center shrink-0 ${meta.tint}`}>
+      <Icon className="w-5 h-5" />
+    </span>
+  );
+}
+
+export default function FileCard({ file, view = 'grid', onShare, onDelete, onStar, onDownload, onClick }) {
+  const meta = fileMeta(file);
+  const actions = { file, onShare, onDelete, onStar, onDownload };
+
+  if (view === 'list') {
+    return (
+      <motion.div
+        layout
+        onClick={() => onClick?.(file)}
+        className="card px-4 py-3 flex items-center gap-4 cursor-pointer hover:shadow-lift transition-shadow"
+      >
+        <TypeBadge file={file} meta={meta} size="w-10 h-10" />
+
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-1.5">
+            <span className="font-medium text-sm truncate" title={file.name}>
+              {file.name}
+            </span>
+            {file.isStarred && <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 shrink-0" />}
+          </div>
+          <div className="text-xs text-slate-500">{meta.label}</div>
+        </div>
+
+        <div className="hidden sm:block text-xs text-slate-500 w-24 text-right shrink-0">
+          {formatBytes(file.sizeBytes)}
+        </div>
+        <div className="hidden md:block text-xs text-slate-400 w-36 text-right shrink-0">
+          {fileStamp(file.createdAt)}
+        </div>
+
+        <ActionMenu {...actions} />
+      </motion.div>
+    );
+  }
 
   return (
     <motion.div
-      whileHover={{ y: -4 }}
-      transition={{ type: 'spring', stiffness: 300 }}
-      className="card overflow-hidden group cursor-pointer relative"
+      layout
+      whileHover={{ y: -3 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 22 }}
       onClick={() => onClick?.(file)}
+      className="card p-4 cursor-pointer hover:shadow-lift transition-shadow flex flex-col"
     >
-      <div className="aspect-[4/3] bg-slate-100 dark:bg-slate-800/60 relative overflow-hidden">
-        {file.thumbnailUrl && file.category === 'image' ? (
-          <img
-            src={file.thumbnailUrl}
-            alt={file.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-          />
-        ) : (
-          <div className="w-full h-full grid place-items-center">
-            <Icon className="w-12 h-12 text-slate-400" />
-          </div>
-        )}
-        {file.isStarred && (
-          <div className="absolute top-2 left-2 bg-amber-400 text-white rounded-full p-1.5 shadow">
-            <Star className="w-3 h-3 fill-current" />
-          </div>
-        )}
-        <div className={`absolute top-2 right-2 chip ${CATEGORY_COLORS[file.category]}`}>
-          {file.category}
-        </div>
+      {/* Top: type badge · size · menu */}
+      <div className="flex items-start gap-2">
+        <TypeBadge file={file} meta={meta} />
+        <div className="flex-1" />
+        <span className="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 mt-1.5">
+          {formatBytes(file.sizeBytes)}
+        </span>
+        <ActionMenu {...actions} />
       </div>
 
-      <div className="p-3">
-        <div className="font-medium text-sm truncate" title={file.name}>
+      {/* Middle: name */}
+      <div className="mt-4 flex items-center gap-1.5">
+        <span className="font-semibold text-sm truncate" title={file.name}>
           {file.name}
-        </div>
-        <div className="flex items-center justify-between mt-1">
-          <div className="text-xs text-slate-500">{formatBytes(file.sizeBytes)}</div>
-          <div className="text-xs text-slate-400">{timeAgo(file.createdAt)}</div>
-        </div>
-
-        {file.tags?.length > 0 && (
-          <div className="flex flex-wrap gap-1 mt-2">
-            {file.tags.slice(0, 3).map((t) => (
-              <span key={t} className="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                {t}
-              </span>
-            ))}
-          </div>
-        )}
+        </span>
+        {file.isStarred && <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 shrink-0" />}
       </div>
 
-      <div className="absolute bottom-2 right-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onStar?.(file);
-          }}
-          className="btn-ghost p-1.5 bg-white dark:bg-slate-900"
-          title="Star"
-        >
-          <Star className={`w-4 h-4 ${file.isStarred ? 'fill-amber-400 text-amber-400' : ''}`} />
-        </button>
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onShare?.(file);
-          }}
-          className="btn-ghost p-1.5 bg-white dark:bg-slate-900"
-          title="Share"
-        >
-          <Share2 className="w-4 h-4" />
-        </button>
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onDownload?.(file);
-          }}
-          className="btn-ghost p-1.5 bg-white dark:bg-slate-900"
-          title="Download"
-        >
-          <Download className="w-4 h-4" />
-        </button>
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onDelete?.(file);
-          }}
-          className="btn-ghost p-1.5 bg-white dark:bg-slate-900 text-red-500"
-          title="Delete"
-        >
-          <Trash2 className="w-4 h-4" />
-        </button>
+      {/* Bottom: timestamp */}
+      <div className="mt-1 flex items-center justify-between gap-2">
+        <span className="text-xs text-slate-400">{fileStamp(file.createdAt)}</span>
+        <span className="text-xs text-slate-400 truncate">{meta.label}</span>
       </div>
     </motion.div>
   );

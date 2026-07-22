@@ -51,6 +51,7 @@ export default function App() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/files" element={<Files />} />
             <Route path="/files/folder/:folderId" element={<Files />} />
+            <Route path="/files/category/:category" element={<Files />} />
             <Route path="/shared" element={<Shared />} />
             <Route path="/starred" element={<Starred />} />
             <Route path="/trash" element={<Trash />} />

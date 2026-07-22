@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen grid place-items-center px-4 bg-mesh-light dark:bg-mesh-dark text-center">
+    <div className="min-h-screen grid place-items-center px-4 bg-app-light dark:bg-app-dark text-center">
       <div>
         <div className="text-7xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-brand-500 via-pink-500 to-amber-500">
           404
