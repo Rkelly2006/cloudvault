@@ -87,7 +87,7 @@ export default function Settings() {
           <span>{formatBytes(user?.storageUsedBytes || 0)} used</span>
           <span className="text-slate-500">of {formatBytes(user?.storageQuotaBytes || 0)}</span>
         </div>
-        <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+        <div className="h-2 rounded-full bg-slate-200 dark:bg-night-800 overflow-hidden">
           <div
             className="h-full bg-gradient-to-r from-brand-500 to-pink-500"
             style={{

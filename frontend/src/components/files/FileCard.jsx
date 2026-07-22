@@ -37,7 +37,7 @@ function ActionMenu({ file, onShare, onDelete, onStar, onDownload }) {
           e.stopPropagation();
           setOpen((v) => !v);
         }}
-        className="icon-btn w-8 h-8 hover:bg-slate-100 dark:hover:bg-slate-800"
+        className="icon-btn w-8 h-8 hover:bg-slate-100 dark:hover:bg-night-800"
         aria-label="File actions"
       >
         <MoreVertical className="w-4 h-4" />
@@ -56,7 +56,7 @@ function ActionMenu({ file, onShare, onDelete, onStar, onDownload }) {
               <button
                 key={label}
                 onClick={act(fn)}
-                className={`w-full text-left px-3 py-2 rounded-xl text-sm flex items-center gap-2.5 hover:bg-slate-50 dark:hover:bg-slate-800 ${
+                className={`w-full text-left px-3 py-2 rounded-xl text-sm flex items-center gap-2.5 hover:bg-slate-50 dark:hover:bg-night-800 ${
                   danger ? 'text-red-600 dark:text-red-400' : ''
                 }`}
               >
@@ -141,7 +141,7 @@ export default function FileCard({ file, view = 'grid', onShare, onDelete, onSta
       <div className="flex items-start gap-2">
         <TypeBadge file={file} meta={meta} />
         <div className="flex-1" />
-        <span className="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 mt-1.5">
+        <span className="chip bg-slate-100 dark:bg-night-800 text-slate-600 dark:text-slate-300 mt-1.5">
           {formatBytes(file.sizeBytes)}
         </span>
         <ActionMenu {...actions} />

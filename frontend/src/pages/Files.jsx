@@ -167,7 +167,7 @@ export default function Files() {
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="appearance-none pl-9 pr-8 py-2.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 shadow-soft text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500/60 cursor-pointer"
+              className="appearance-none pl-9 pr-8 py-2.5 rounded-full bg-white dark:bg-night-900 border border-slate-200/70 dark:border-night-800 shadow-soft text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500/60 cursor-pointer"
               aria-label="Sort files"
             >
               {SORTS.map((s) => (
@@ -178,7 +178,7 @@ export default function Files() {
             </select>
           </div>
 
-          <div className="flex items-center gap-1 p-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 shadow-soft">
+          <div className="flex items-center gap-1 p-1 rounded-full bg-white dark:bg-night-900 border border-slate-200/70 dark:border-night-800 shadow-soft">
             <button
               onClick={() => setView('list')}
               className={`grid place-items-center w-9 h-9 rounded-full transition ${
@@ -205,7 +205,7 @@ export default function Files() {
             </button>
           </div>
 
-          <button onClick={() => setNewFolderOpen(true)} className="btn-ghost bg-white dark:bg-slate-900 shadow-soft">
+          <button onClick={() => setNewFolderOpen(true)} className="btn-ghost bg-white dark:bg-night-900 shadow-soft">
             <FolderPlus className="w-4 h-4" />
             <span className="hidden sm:inline">New folder</span>
           </button>
@@ -291,7 +291,7 @@ export default function Files() {
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page <= 1}
-              className="btn-ghost bg-white dark:bg-slate-900 shadow-soft"
+              className="btn-ghost bg-white dark:bg-night-900 shadow-soft"
             >
               Previous
             </button>
@@ -301,7 +301,7 @@ export default function Files() {
             <button
               onClick={() => setPage((p) => Math.min(pages, p + 1))}
               disabled={page >= pages}
-              className="btn-ghost bg-white dark:bg-slate-900 shadow-soft"
+              className="btn-ghost bg-white dark:bg-night-900 shadow-soft"
             >
               Next
             </button>

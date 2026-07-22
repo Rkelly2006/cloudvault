@@ -27,7 +27,7 @@ export default function MobileNav({ open, onClose }) {
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{ type: 'spring', damping: 26, stiffness: 260 }}
-            className="fixed top-0 left-0 z-50 h-screen w-64 bg-white dark:bg-slate-950 lg:hidden flex flex-col"
+            className="fixed top-0 left-0 z-50 h-screen w-64 bg-white dark:bg-night-950 lg:hidden flex flex-col"
           >
             <div className="flex items-center justify-between h-[72px] px-4 shrink-0">
               <div className="flex items-center gap-2.5">

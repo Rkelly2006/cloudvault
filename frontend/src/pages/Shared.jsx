@@ -36,7 +36,7 @@ export default function Shared() {
         <p className="text-slate-500 mt-1">Files shared with you or by you.</p>
       </div>
 
-      <div className="flex gap-2 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex gap-2 border-b border-slate-200 dark:border-night-800">
         <button
           onClick={() => setTab('with-me')}
           className={`px-4 py-2 -mb-px border-b-2 ${

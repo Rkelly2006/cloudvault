@@ -20,9 +20,9 @@ export default function WavyBackdrop() {
         </g>
       </svg>
 
-      {/* soft periwinkle blooms */}
-      <div className="absolute -top-32 -left-24 w-[28rem] h-[28rem] rounded-full bg-brand-400/20 dark:bg-brand-500/10 blur-3xl" />
-      <div className="absolute -bottom-40 -right-24 w-[32rem] h-[32rem] rounded-full bg-sky-300/25 dark:bg-indigo-500/10 blur-3xl" />
+      {/* soft periwinkle blooms — kept very faint in dark so black reads as black */}
+      <div className="absolute -top-32 -left-24 w-[28rem] h-[28rem] rounded-full bg-brand-400/20 dark:bg-brand-500/[0.05] blur-3xl" />
+      <div className="absolute -bottom-40 -right-24 w-[32rem] h-[32rem] rounded-full bg-sky-300/25 dark:bg-indigo-500/[0.05] blur-3xl" />
     </div>
   );
 }

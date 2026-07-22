@@ -31,7 +31,7 @@ export default function UploadDropzone({ folderId, onComplete }) {
       } ${
         isDragActive
           ? 'border-brand-500 bg-brand-50/70 dark:bg-brand-500/10'
-          : 'border-slate-300 dark:border-slate-700 bg-white/50 dark:bg-slate-900/40 hover:border-brand-400 hover:bg-white/80 dark:hover:bg-slate-900/60'
+          : 'border-slate-300 dark:border-night-700 bg-white/50 dark:bg-night-900/40 hover:border-brand-400 hover:bg-white/80 dark:hover:bg-night-900/60'
       }`}
     >
       <input {...getInputProps()} />

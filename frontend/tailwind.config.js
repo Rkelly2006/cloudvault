@@ -18,6 +18,17 @@ export default {
           800: '#3730a3',
           900: '#312e81',
         },
+        // Neutral near-black surfaces for dark mode. Pure black page
+        // background, with each step up reading as "raised" — cards, then
+        // hover states, then borders. Kept hueless so it reads as black
+        // rather than the blue-tinted slate it replaces.
+        night: {
+          950: '#000000', // page background
+          900: '#0b0b0d', // cards / panels
+          800: '#17171b', // hover, elevated surfaces, card borders
+          700: '#26262c', // input borders
+          600: '#3a3a42',
+        },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
@@ -36,7 +47,7 @@ export default {
         'app-light':
           'linear-gradient(160deg, #eef2ff 0%, #f1f5f9 55%, #e0e7ff 100%)',
         'app-dark':
-          'linear-gradient(160deg, #0b1020 0%, #0f172a 55%, #131a33 100%)',
+          'linear-gradient(160deg, #000000 0%, #070709 55%, #0c0c11 100%)',
       },
       animation: {
         'fade-in': 'fadeIn 0.4s ease-out',

@@ -26,7 +26,7 @@ export default function Sidebar() {
   const usedPct = quota ? Math.min(100, (used / quota) * 100) : 0;
 
   return (
-    <aside className="hidden lg:flex fixed top-0 left-0 z-30 h-screen w-60 flex-col bg-white/60 dark:bg-slate-950/60 backdrop-blur-xl border-r border-white/60 dark:border-slate-800">
+    <aside className="hidden lg:flex fixed top-0 left-0 z-30 h-screen w-60 flex-col bg-white/60 dark:bg-night-950/60 backdrop-blur-xl border-r border-white/60 dark:border-night-800">
       <Link to="/dashboard" className="flex items-center gap-2.5 px-5 h-[72px] shrink-0">
         <LogoMark />
         <span className="font-extrabold text-lg tracking-tight">CloudVault</span>
@@ -65,7 +65,7 @@ export default function Sidebar() {
 
       {/* Decorative card — doubles as the real storage meter */}
       <div className="p-3 shrink-0">
-        <div className="relative rounded-3xl bg-gradient-to-b from-sky-100 to-indigo-100 dark:from-slate-800 dark:to-slate-800/60 p-4 pt-2 overflow-hidden">
+        <div className="relative rounded-3xl bg-gradient-to-b from-sky-100 to-indigo-100 dark:from-night-800 dark:to-night-900 p-4 pt-2 overflow-hidden">
           <IsometricFolder className="w-full h-[92px] mx-auto" />
 
           <div className="mt-1">
@@ -77,7 +77,7 @@ export default function Sidebar() {
                 {Math.round(usedPct)}%
               </span>
             </div>
-            <div className="h-2 rounded-full bg-white/70 dark:bg-slate-900/60 overflow-hidden mt-2">
+            <div className="h-2 rounded-full bg-white/70 dark:bg-night-900/60 overflow-hidden mt-2">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${usedPct}%` }}

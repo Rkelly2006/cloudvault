@@ -38,7 +38,7 @@ export default function PublicShare() {
               Shared by <strong>{share.owner?.name}</strong>
             </div>
             <h1 className="text-2xl font-bold mt-1">{share.file?.name}</h1>
-            <div className="mt-4 aspect-video bg-slate-100 dark:bg-slate-800 rounded-lg grid place-items-center overflow-hidden">
+            <div className="mt-4 aspect-video bg-slate-100 dark:bg-night-800 rounded-lg grid place-items-center overflow-hidden">
               {share.file?.thumbnailUrl && share.file?.category === 'image' ? (
                 <img src={share.file.thumbnailUrl} className="object-cover w-full h-full" alt="" />
               ) : (

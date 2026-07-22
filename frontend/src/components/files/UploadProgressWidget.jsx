@@ -26,7 +26,7 @@ export default function UploadProgressWidget() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 24, scale: 0.96 }}
           transition={{ type: 'spring', damping: 24, stiffness: 280 }}
-          className="fixed bottom-5 right-5 z-40 w-[min(21rem,calc(100vw-2.5rem))] bg-white dark:bg-slate-900 rounded-3xl shadow-float border border-slate-200/70 dark:border-slate-800 overflow-hidden"
+          className="fixed bottom-5 right-5 z-40 w-[min(21rem,calc(100vw-2.5rem))] bg-white dark:bg-night-900 rounded-3xl shadow-float border border-slate-200/70 dark:border-night-800 overflow-hidden"
         >
           <div className="flex items-center justify-between px-4 py-3">
             <div className="flex items-center gap-2 min-w-0">
@@ -95,7 +95,7 @@ export default function UploadProgressWidget() {
                           </div>
 
                           {!failed && (
-                            <div className="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mt-1.5">
+                            <div className="h-1.5 rounded-full bg-slate-100 dark:bg-night-800 overflow-hidden mt-1.5">
                               <motion.div
                                 animate={{ width: `${item.pct}%` }}
                                 transition={{ ease: 'easeOut', duration: 0.3 }}

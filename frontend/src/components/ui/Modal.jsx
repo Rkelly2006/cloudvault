@@ -22,7 +22,7 @@ export default function Modal({ open, onClose, title, children, size = 'md' }) {
               onClick={(e) => e.stopPropagation()}
               className={`card w-full ${sizes[size]} overflow-hidden`}
             >
-              <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-night-800">
                 <h3 className="font-semibold text-lg">{title}</h3>
                 <button onClick={onClose} className="btn-ghost p-1.5">
                   <X className="w-5 h-5" />

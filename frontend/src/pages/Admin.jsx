@@ -74,7 +74,7 @@ export default function Admin() {
         <StatCard icon={Share2} label="Total shares" value={stats?.shares ?? '—'} color="amber" />
       </div>
 
-      <div className="flex gap-2 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex gap-2 border-b border-slate-200 dark:border-night-800">
         {['overview', 'users', 'activity'].map((t) => (
           <button
             key={t}
@@ -134,7 +134,7 @@ export default function Admin() {
       {tab === 'users' && (
         <div className="card overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="text-left text-slate-500 border-b border-slate-200 dark:border-slate-800">
+            <thead className="text-left text-slate-500 border-b border-slate-200 dark:border-night-800">
               <tr>
                 <th className="px-4 py-3">User</th>
                 <th className="px-4 py-3">Role</th>
@@ -152,7 +152,7 @@ export default function Admin() {
                     <div className="text-xs text-slate-500">{u.email}</div>
                   </td>
                   <td className="px-4 py-3">
-                    <span className={`chip ${u.role === 'admin' ? 'bg-red-500/15 text-red-600' : 'bg-slate-100 dark:bg-slate-800'}`}>
+                    <span className={`chip ${u.role === 'admin' ? 'bg-red-500/15 text-red-600' : 'bg-slate-100 dark:bg-night-800'}`}>
                       {u.role}
                     </span>
                   </td>

@@ -110,7 +110,7 @@ export default function ShareModal({ file, open, onClose }) {
               {loading ? 'Generating...' : 'Generate public link'}
             </button>
           ) : (
-            <div className="flex items-center gap-2 p-2 rounded-lg bg-slate-100 dark:bg-slate-800">
+            <div className="flex items-center gap-2 p-2 rounded-lg bg-slate-100 dark:bg-night-800">
               <input value={link} readOnly className="flex-1 bg-transparent outline-none text-sm" />
               <button
                 onClick={() => {

@@ -54,7 +54,7 @@ export default function Landing() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/60 dark:bg-slate-900/60 backdrop-blur border border-slate-200 dark:border-slate-800 text-sm"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/60 dark:bg-night-900/60 backdrop-blur border border-slate-200 dark:border-night-800 text-sm"
         >
           <Sparkles className="w-4 h-4 text-brand-500" />
           Final-year project — clean architecture, ML, real-time
@@ -112,7 +112,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <footer className="px-6 lg:px-12 py-8 border-t border-slate-200/60 dark:border-slate-800 text-center text-sm text-slate-500">
+      <footer className="px-6 lg:px-12 py-8 border-t border-slate-200/60 dark:border-night-800 text-center text-sm text-slate-500">
         Built with React, Express, MongoDB & FastAPI · CloudVault {new Date().getFullYear()}
       </footer>
     </div>

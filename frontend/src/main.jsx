@@ -14,7 +14,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         toastOptions={{
           duration: 3500,
           className:
-            'dark:bg-slate-800 dark:text-slate-100 dark:border dark:border-slate-700 shadow-lg',
+            'dark:bg-night-800 dark:text-slate-100 dark:border dark:border-night-700 shadow-lg',
         }}
       />
     </BrowserRouter>

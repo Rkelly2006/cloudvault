@@ -32,14 +32,14 @@ body {
 @layer components {
   /* ---- Surfaces ---------------------------------------------------- */
   .glass {
-    @apply bg-white/75 dark:bg-slate-900/70 backdrop-blur-xl border border-white/60 dark:border-white/10;
+    @apply bg-white/75 dark:bg-night-900/70 backdrop-blur-xl border border-white/60 dark:border-white/10;
   }
   /* Pure-white card on the lavender wash; soft radius + diffuse shadow. */
   .card {
-    @apply bg-white dark:bg-slate-900 rounded-2xl shadow-soft border border-slate-200/70 dark:border-slate-800;
+    @apply bg-white dark:bg-night-900 rounded-2xl shadow-soft border border-slate-200/70 dark:border-night-800;
   }
   .card-lg {
-    @apply bg-white dark:bg-slate-900 rounded-3xl shadow-soft border border-slate-200/70 dark:border-slate-800;
+    @apply bg-white dark:bg-night-900 rounded-3xl shadow-soft border border-slate-200/70 dark:border-night-800;
   }
 
   /* ---- Buttons (pill-shaped) --------------------------------------- */
@@ -52,7 +52,7 @@ body {
            hover:-translate-y-px;
   }
   .btn-ghost {
-    @apply btn text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800
+    @apply btn text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-night-800
            hover:text-slate-900 dark:hover:text-white;
   }
   .btn-soft {
@@ -65,8 +65,8 @@ body {
 
   /* ---- Forms -------------------------------------------------------- */
   .input {
-    @apply w-full px-4 py-2.5 rounded-full border border-slate-200 dark:border-slate-700
-           bg-white dark:bg-slate-900 placeholder:text-slate-400
+    @apply w-full px-4 py-2.5 rounded-full border border-slate-200 dark:border-night-700
+           bg-white dark:bg-night-900 placeholder:text-slate-400
            focus:outline-none focus:ring-2 focus:ring-brand-500/60 focus:border-transparent transition;
   }
   /* Multi-line / rectangular inputs that shouldn't be pills. */
@@ -89,14 +89,14 @@ body {
     @apply bg-brand-600 text-white font-semibold shadow-lift;
   }
   .nav-item-idle {
-    @apply text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800
+    @apply text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-night-800
            hover:text-slate-900 dark:hover:text-white;
   }
   .icon-btn {
     @apply grid place-items-center w-9 h-9 rounded-full text-slate-500 dark:text-slate-400
-           hover:bg-white dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition;
+           hover:bg-white dark:hover:bg-night-800 hover:text-slate-900 dark:hover:text-white transition;
   }
   .skeleton {
-    @apply bg-slate-200/70 dark:bg-slate-800 rounded-2xl animate-pulse;
+    @apply bg-slate-200/70 dark:bg-night-800 rounded-2xl animate-pulse;
   }
 }

@@ -59,7 +59,7 @@ export default function Topbar() {
     <header className="sticky top-0 z-20 px-4 sm:px-6 lg:px-8 pt-4 pb-2">
       <div className="flex items-center gap-3">
         <button
-          className="lg:hidden icon-btn bg-white dark:bg-slate-900 shadow-soft"
+          className="lg:hidden icon-btn bg-white dark:bg-night-900 shadow-soft"
           onClick={() => setMobileOpen(true)}
           aria-label="Open menu"
         >
@@ -73,7 +73,7 @@ export default function Topbar() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search..."
-            className="w-full pl-11 pr-4 py-2.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 shadow-soft placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/60 transition"
+            className="w-full pl-11 pr-4 py-2.5 rounded-full bg-white dark:bg-night-900 border border-slate-200/70 dark:border-night-800 shadow-soft placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/60 transition"
           />
           <AnimatePresence>
             {q && results.length > 0 && (
@@ -93,7 +93,7 @@ export default function Topbar() {
                         navigate('/files');
                         setQ('');
                       }}
-                      className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3"
+                      className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-night-800 flex items-center gap-3"
                     >
                       {f.thumbnailUrl ? (
                         <img src={f.thumbnailUrl} className="w-9 h-9 rounded-lg object-cover" alt="" />
@@ -152,7 +152,7 @@ export default function Topbar() {
           >
             <Bell className="w-5 h-5" />
             {unread > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-pink-500 ring-2 ring-white dark:ring-slate-950" />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-pink-500 ring-2 ring-white dark:ring-night-950" />
             )}
           </button>
           <AnimatePresence>
@@ -163,7 +163,7 @@ export default function Topbar() {
                 exit={{ opacity: 0 }}
                 className="absolute right-0 mt-2 w-80 card p-2 max-h-96 overflow-y-auto z-30"
               >
-                <div className="flex items-center justify-between px-2 pb-2 border-b border-slate-200/70 dark:border-slate-800">
+                <div className="flex items-center justify-between px-2 pb-2 border-b border-slate-200/70 dark:border-night-800">
                   <span className="font-semibold text-sm">Notifications</span>
                   <button
                     onClick={() => markAllRead()}
@@ -202,7 +202,7 @@ export default function Topbar() {
               setOpenMenu((v) => !v);
               setOpenNotif(false);
             }}
-            className="flex items-center gap-2 pl-1 pr-2 py-1 rounded-full hover:bg-white dark:hover:bg-slate-800 transition"
+            className="flex items-center gap-2 pl-1 pr-2 py-1 rounded-full hover:bg-white dark:hover:bg-night-800 transition"
           >
             {user?.avatar ? (
               <img src={user.avatar} alt="" className="w-9 h-9 rounded-full object-cover" />
@@ -233,7 +233,7 @@ export default function Topbar() {
                     navigate('/settings');
                     setOpenMenu(false);
                   }}
-                  className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-sm"
+                  className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-night-800 text-sm"
                 >
                   Account settings
                 </button>
@@ -242,7 +242,7 @@ export default function Topbar() {
                     await logout();
                     navigate('/login');
                   }}
-                  className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-sm flex items-center gap-2 text-red-600 dark:text-red-400"
+                  className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-night-800 text-sm flex items-center gap-2 text-red-600 dark:text-red-400"
                 >
                   <LogOut className="w-4 h-4" /> Sign out
                 </button>
