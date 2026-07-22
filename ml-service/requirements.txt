@@ -1,0 +1,16 @@
+# Loosened to >= so pip picks the latest compatible version for whichever
+# Python you're running. Crucial for Python 3.13 since older pinned versions
+# (e.g., numpy 1.26.4, scikit-learn 1.5.x) have no Py 3.13 wheels and would
+# try to compile from source.
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.6
+python-multipart>=0.0.12
+pydantic>=2.9.2
+python-dotenv>=1.0.1
+scikit-learn>=1.6.0
+numpy>=2.1.0
+Pillow>=10.4.0
+pytesseract>=0.3.13
+filetype>=1.2.0
+pypdf>=5.0.0
+python-docx>=1.1.2

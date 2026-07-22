@@ -1,0 +1,69 @@
+version: '3.9'
+
+# One-command launch of the full stack.
+#
+#   docker-compose up --build
+#
+# Then visit:
+#   Frontend: http://localhost:5173
+#   Backend:  http://localhost:5000/api/health
+#   Swagger:  http://localhost:5000/api/docs
+#   ML:       http://localhost:8000/health
+#
+# Seed demo data after first boot:
+#   docker-compose exec backend npm run seed
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: cloudvault-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ml:
+    build: ./ml-service
+    container_name: cloudvault-ml
+    restart: unless-stopped
+    env_file: ./ml-service/.env
+    ports:
+      - "8000:8000"
+
+  backend:
+    build: ./backend
+    container_name: cloudvault-backend
+    restart: unless-stopped
+    env_file: ./backend/.env
+    environment:
+      MONGO_URI: mongodb://mongo:27017/cloud_storage_system
+      ML_SERVICE_URL: http://ml:8000
+      CLIENT_URL: http://localhost:5173
+    depends_on:
+      mongo:
+        condition: service_healthy
+      ml:
+        condition: service_started
+    ports:
+      - "5000:5000"
+    volumes:
+      - backend-uploads:/app/uploads
+
+  frontend:
+    build: ./frontend
+    container_name: cloudvault-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  mongo-data:
+  backend-uploads:

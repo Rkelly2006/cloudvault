@@ -1,0 +1,89 @@
+### Example HTTP requests — open in VS Code with the REST Client extension,
+### or copy as curl commands.
+
+@base = http://localhost:5000/api
+@email = admin@demo.com
+@password = Password123!
+
+### 1. Register a new account
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "password": "Password123!"
+}
+
+### 2. Login as admin (run this first; copy `token` from response into `@token` below)
+# @name login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+@token = {{login.response.body.token}}
+
+### 3. Get current user
+GET {{base}}/auth/me
+Authorization: Bearer {{token}}
+
+### 4. List my files (root folder)
+GET {{base}}/files?folderId=null&limit=10
+Authorization: Bearer {{token}}
+
+### 5. Dashboard stats
+GET {{base}}/files/stats
+Authorization: Bearer {{token}}
+
+### 6. ML-enhanced search
+GET {{base}}/files/search?q=sunset
+Authorization: Bearer {{token}}
+
+### 7. Recommendations
+GET {{base}}/files/recommendations
+Authorization: Bearer {{token}}
+
+### 8. Create folder
+POST {{base}}/folders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Project X",
+  "color": "#6366f1"
+}
+
+### 9. List my shares
+GET {{base}}/shares/mine
+Authorization: Bearer {{token}}
+
+### 10. Create a public share link (replace fileId)
+POST {{base}}/shares
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "fileId": "PUT_FILE_ID_HERE",
+  "isPublic": true,
+  "permission": "download"
+}
+
+### 11. Admin overview (requires admin role)
+GET {{base}}/admin/overview
+Authorization: Bearer {{token}}
+
+### 12. ML service direct: classify a file
+POST http://localhost:8000/classify
+x-api-key: dev-ml-key
+Content-Type: multipart/form-data; boundary=----X
+
+------X
+Content-Disposition: form-data; name="file"; filename="test.txt"
+Content-Type: text/plain
+
+This is a sample file for classification.
+------X--
