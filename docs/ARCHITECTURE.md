@@ -13,7 +13,7 @@
                                               ┌─────────────────┘       └─────────────────┐
                                               ▼                                            ▼
                                    ┌──────────────────────┐                ┌──────────────────────────┐
-                                   │   MongoDB (Atlas)    │                │  Cloudinary / S3 / local │
+                                   │   MongoDB (Atlas)    │                │   Cloudinary / local     │
                                    │   Users · Files ·    │                │  Object storage          │
                                    │   Folders · Shares · │                └──────────────────────────┘
                                    │   Activity · Notif.  │
@@ -42,7 +42,7 @@
 - Express + Mongoose, MVC layout (routes → controllers → services → models).
 - Stateless JWT-based auth. Authorization checked per-request in middleware.
 - Multer keeps uploads in memory long enough to hash them (duplicate detection) and forward them to the storage provider.
-- Storage abstraction lets us swap Cloudinary / S3 / local-disk via one env var with no controller changes.
+- Storage abstraction lets us swap Cloudinary / local-disk via one env var with no controller changes.
 - Calls the ML microservice on every upload; falls back to a heuristic categoriser if the ML service is unreachable (resilient degraded mode).
 - Socket.IO authenticated by the same JWT; each user joins a private room (`user:<id>`) for push.
 
@@ -60,7 +60,7 @@
 
 ### Object storage
 - Cloudinary by default. Each file gets a unique `public_id`. For images, a 320×240 thumbnail URL is generated on upload via Cloudinary's URL signing.
-- AWS S3 implementation is included but lazy-loaded so the app boots without the SDK if you don't use S3.
+- The Cloudinary client is configured lazily, so the app boots even without storage credentials.
 
 ## Auth flow
 
@@ -117,6 +117,6 @@ For a final-year project this demonstrates **microservice architecture**, **poly
 
 - TF-IDF search trains on-the-fly per request. Fine for ~few thousand docs per user; a real product would use sentence-transformers + a vector DB (Qdrant / pgvector / Atlas Vector Search).
 - We do not perform virus scanning. In production, integrate ClamAV or AWS Macie.
-- File encryption-at-rest is delegated to the storage provider (Cloudinary / S3 do this). For end-to-end encryption you'd need a client-side encrypt step which would defeat OCR/classification.
+- File encryption-at-rest is delegated to the storage provider (Cloudinary does this). For end-to-end encryption you'd need a client-side encrypt step which would defeat OCR/classification.
 - Soft-delete TTL is documented but not yet enforced via a cron / TTL index.
 - Audit log is write-only via the API; an admin UI to export it would be a natural extension.

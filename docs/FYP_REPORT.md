@@ -48,7 +48,7 @@ A suggested outline for the written component of the FYP submission. Each sectio
 - Backend: Express setup, MVC, middleware pipeline.
 - Frontend: React + Vite + Tailwind; routing; state management with Zustand; Socket.IO integration.
 - ML microservice: FastAPI; classifier with extension+magic-bytes hybrid; TF-IDF search; OCR pipeline; tag extraction.
-- Storage abstraction: how the same code targets Cloudinary, S3, or local disk.
+- Storage abstraction: how the same code targets Cloudinary or local disk.
 - Duplicate detection: SHA-256, why it's per-user, edge cases.
 - Real-time: Socket.IO authentication, per-user rooms.
 - Code snippets for the most interesting/novel parts.

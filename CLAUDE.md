@@ -44,7 +44,7 @@ Run these from within each service's directory.
 - All API routes are mounted under `/api/*` in `app.js`. Auth is stateless JWT (`Authorization: Bearer`), verified per-request in middleware; Socket.IO reads the same token from the handshake and joins each user to a private `user:<id>` room for push.
 
 ### Storage abstraction (`services/storageService.js`)
-Single env var `STORAGE_PROVIDER` switches between `cloudinary` (default), `s3`, and `local` with no controller changes. Each provider implements `upload(buffer, opts) → { url, key, thumbnailUrl, resourceType }` and `remove(key)`. Provider clients are **lazy-constructed on first use** so the app boots without (e.g.) AWS creds. `local` writes to `backend/uploads/` and serves via `/static`.
+Single env var `STORAGE_PROVIDER` switches between `cloudinary` (default) and `local` with no controller changes. Each provider implements `upload(buffer, opts) → { url, key, thumbnailUrl, resourceType }` and `remove(key)`. The Cloudinary client is **configured lazily on first use** so the app boots without credentials. `local` writes to `backend/uploads/` and serves via `/static`.
 
 ### ML integration & graceful degradation (`services/mlService.js`)
 The backend calls the ML service on **every upload** to classify files. **Critical:** if the ML service is unreachable, `mlService.js` falls back to a local heuristic categoriser (`heuristicCategory`) so uploads never block or fail. `semanticSearch` and `recommend` similarly degrade to returning the unranked/empty input. When changing ML behavior, preserve these fallbacks.

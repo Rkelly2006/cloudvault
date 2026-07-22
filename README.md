@@ -8,7 +8,7 @@ A production-style full-stack web application for secure cloud file storage and 
 
 - **Clean, modular architecture** — frontend / backend / ML microservice are independent services that communicate over HTTP/Socket.IO.
 - **Real authentication** — JWT, bcrypt password hashing, password-reset email flow, role-based access control.
-- **File storage abstraction** — Cloudinary by default; AWS S3 and local-disk providers are pluggable via env var.
+- **File storage abstraction** — Cloudinary by default; a local-disk provider is pluggable via env var.
 - **Machine-learning features**
   - Smart category classification (image / video / document / pdf / audio / archive / code)
   - Duplicate detection via SHA-256 hashing
@@ -29,7 +29,7 @@ A production-style full-stack web application for secure cloud file storage and 
 | Backend      | Node.js, Express, Mongoose, Multer, JWT, bcryptjs, Socket.IO, swagger-jsdoc |
 | ML service   | Python 3.11, FastAPI, scikit-learn, Pillow, pytesseract, filetype, NumPy   |
 | Database     | MongoDB                                                                     |
-| Object store | Cloudinary (default) · AWS S3 · local disk                                  |
+| Object store | Cloudinary (default) · local disk                                           |
 
 ---
 
@@ -44,7 +44,7 @@ cloud-storage-system/
 │   │   ├── middleware/      # auth, validate, errorHandler, rateLimiter, upload
 │   │   ├── models/          # User, File, Folder, Share, Notification, ActivityLog
 │   │   ├── routes/          # express routers
-│   │   ├── services/        # storageService (Cloudinary/S3/local), mlService, email
+│   │   ├── services/        # storageService (Cloudinary/local), mlService, email
 │   │   ├── sockets/         # Socket.IO bootstrap
 │   │   ├── docs/            # Swagger config
 │   │   ├── utils/           # logger, hashUtil, tokenUtil, validators
@@ -203,7 +203,7 @@ See each service's `.env.example`. Key ones:
 | Backend  | Render / Railway / Fly.io       | Use `Dockerfile`; mount disk if `STORAGE_PROVIDER=local` |
 | ML       | Render / Fly.io / Hugging Face  | Tesseract is included in the Dockerfile            |
 | DB       | MongoDB Atlas (free tier)       |                                                    |
-| Storage  | Cloudinary (free tier) or S3    |                                                    |
+| Storage  | Cloudinary (free tier)          |                                                    |
 
 See [docs/INSTALLATION.md](docs/INSTALLATION.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
 

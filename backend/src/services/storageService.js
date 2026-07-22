@@ -1,9 +1,10 @@
 /**
- * Storage abstraction. Swap providers via STORAGE_PROVIDER env var.
- * Each provider exports: upload(buffer, opts) → { url, key, thumbnailUrl } and remove(key).
+ * Storage abstraction. Swap providers via STORAGE_PROVIDER env var:
+ *   cloudinary (default) — remote object storage, generates image thumbnails
+ *   local                — writes to backend/uploads/, served over /static
  *
- * We keep this synchronous-looking by deferring provider client construction
- * to first-use so the app boots even if (e.g.) AWS creds aren't configured.
+ * Each provider exports: upload(buffer, opts) → { url, key, thumbnailUrl } and remove(key).
+ * The Cloudinary client is configured lazily so the app boots without credentials.
  */
 const path = require('path');
 const fs = require('fs/promises');
@@ -80,40 +81,9 @@ async function localRemove(key) {
   }
 }
 
-// ---------- S3 (stub — only loaded when configured) ----------
-let s3Client;
-async function s3Upload(buffer, { filename, mimeType }) {
-  if (!s3Client) {
-    const { S3Client } = require('@aws-sdk/client-s3');
-    s3Client = new S3Client({ region: process.env.AWS_REGION });
-  }
-  const { PutObjectCommand } = require('@aws-sdk/client-s3');
-  const key = `${Date.now()}-${filename}`;
-  await s3Client.send(
-    new PutObjectCommand({
-      Bucket: process.env.AWS_S3_BUCKET,
-      Key: key,
-      Body: buffer,
-      ContentType: mimeType,
-    })
-  );
-  const url = `https://${process.env.AWS_S3_BUCKET}.s3.${process.env.AWS_REGION}.amazonaws.com/${encodeURIComponent(key)}`;
-  return { url, key, thumbnailUrl: '', resourceType: 'raw' };
-}
-
-async function s3Remove(key) {
-  if (!s3Client) return;
-  const { DeleteObjectCommand } = require('@aws-sdk/client-s3');
-  await s3Client.send(
-    new DeleteObjectCommand({ Bucket: process.env.AWS_S3_BUCKET, Key: key })
-  );
-}
-
 // ---------- Public API ----------
 async function upload(buffer, opts) {
   switch (PROVIDER) {
-    case 's3':
-      return s3Upload(buffer, opts);
     case 'local':
       return localUpload(buffer, opts);
     case 'cloudinary':
@@ -124,8 +94,6 @@ async function upload(buffer, opts) {
 
 async function remove(key, resourceType) {
   switch (PROVIDER) {
-    case 's3':
-      return s3Remove(key);
     case 'local':
       return localRemove(key);
     case 'cloudinary':
