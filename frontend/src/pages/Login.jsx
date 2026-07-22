@@ -93,14 +93,6 @@ export default function Login() {
               Create an account
             </Link>
           </div>
-
-          <div className="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800">
-            <p className="text-xs text-slate-500 mb-2">Demo accounts (password: Password123!):</p>
-            <div className="text-xs space-y-1 text-slate-600 dark:text-slate-300 font-mono">
-              <div>admin@demo.com (admin)</div>
-              <div>alice@demo.com (user)</div>
-            </div>
-          </div>
         </div>
       </motion.div>
     </div>
