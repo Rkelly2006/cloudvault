@@ -15,6 +15,11 @@ const userSchema = new mongoose.Schema(
     storageUsedBytes: { type: Number, default: 0 },
     isActive: { type: Boolean, default: true },
     lastLoginAt: { type: Date },
+    // Password reset: we store only the SHA-256 hash of the token, never the
+    // raw value that's emailed. Both are cleared on a successful reset so a
+    // used link cannot be replayed. `select: false` keeps them out of queries.
+    resetPasswordToken: { type: String, select: false },
+    resetPasswordExpires: { type: Date, select: false },
     preferences: {
       theme: { type: String, enum: ['light', 'dark', 'system'], default: 'system' },
       notifications: { type: Boolean, default: true },

@@ -9,6 +9,7 @@ const activityLogSchema = new mongoose.Schema(
         'login',
         'logout',
         'register',
+        'password_reset',
         'upload',
         'download',
         'delete',
