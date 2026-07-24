@@ -1,17 +1,18 @@
 import { NavLink, Link } from 'react-router-dom';
-import { Shield } from 'lucide-react';
+import { Shield, Cloud } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useAuthStore } from '../../store/authStore';
 import { formatBytes } from '../../utils/format';
 import { primaryLinks, libraryLinks } from './navConfig';
 import IsometricFolder from './IsometricFolder';
 
-/** Two overlapping circles — the CloudVault mark. */
+/** The CloudVault mark — cloud glyph in a gradient tile (matches the auth pages). */
 export function LogoMark({ className = 'w-9 h-9' }) {
   return (
-    <div className={`relative ${className}`}>
-      <span className="absolute left-0 top-0 w-2/3 h-2/3 rounded-full bg-brand-600" />
-      <span className="absolute right-0 bottom-0 w-2/3 h-2/3 rounded-full bg-sky-400 mix-blend-multiply dark:mix-blend-screen opacity-90" />
+    <div
+      className={`${className} rounded-xl bg-gradient-to-br from-brand-500 to-pink-500 grid place-items-center text-white shadow-md shadow-brand-500/30`}
+    >
+      <Cloud className="w-5 h-5" />
     </div>
   );
 }
