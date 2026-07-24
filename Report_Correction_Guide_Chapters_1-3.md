@@ -19,7 +19,7 @@ Use this as your reference while editing. Everything below is taken directly fro
 | Backend | **Node.js + Express** (CommonJS), **Mongoose/MongoDB**, Multer (in-memory), **jsonwebtoken**, **bcryptjs**, Socket.IO, helmet, express-rate-limit, express-validator, express-mongo-sanitize, xss-clean, hpp, swagger-jsdoc |
 | ML service | Separate **Python FastAPI** microservice, scikit-learn, Pillow, **pytesseract (Tesseract OCR)**, `filetype`, NumPy. Auth via `x-api-key` shared secret |
 | Database | **MongoDB** (collections: User, File, Folder, Share, Notification, ActivityLog) |
-| Object storage | **Cloudinary by default**; Amazon S3 and local disk are pluggable via `STORAGE_PROVIDER` |
+| Object storage | **Cloudinary by default**; local disk pluggable via `STORAGE_PROVIDER` |
 | Auth | Custom **JWT** (Bearer access token), **bcrypt** password hashing, role-based access (`user` / `admin`) |
 | Real-time | Socket.IO, per-user room `user:<id>`, events like `file:uploaded`, notifications |
 | Categoriser | **Rule-based heuristic**: extension map + magic-byte sniffing (`filetype`) + filename keyword tags + image colour heuristics. Falls back to a local heuristic if the ML service is down. **No trained model exists.** |
@@ -55,7 +55,7 @@ These are safe, mechanical swaps. Use Word's Find & Replace (Ctrl+H). Read the "
 | presigned S3 URL | stored Cloudinary secure URL | Only where it means download/sharing links |
 | presigned URL | provider file URL | |
 
-**Storage wording (`Amazon S3`):** don't blanket-replace. S3 is still a *supported* provider, just not the default. Where the text says S3 is *the* storage layer, change it to: "Cloudinary by default, with Amazon S3 and local disk as pluggable providers selected by the `STORAGE_PROVIDER` environment variable." Where S3 appears in the literature review (Section 2.3.4) as a platform being reviewed, leave it.
+**Storage wording (`Amazon S3`):** the code no longer uses S3 — it was removed, leaving Cloudinary (default) and local disk. Where the text says S3 is *the* storage layer, change it to: "Cloudinary by default, with a local-disk provider selectable via the `STORAGE_PROVIDER` environment variable." Where S3 appears in the literature review (Section 2.3.4) as a platform being reviewed, leave it.
 
 **`PyPDF2` / `python-docx`:** text extraction and OCR live in the Python **ML service**, so these can stay as the extraction tools — but move them out of the "backend" description and into the ML-service description (Part B).
 
@@ -69,7 +69,7 @@ These sections describe architecture the code doesn't have. Replace them.
 
 **§1.3, first problem framing / §1.4.2 Objectives — technology in the objectives.**
 Objective (i): change "React.js for the frontend and Django REST Framework for the backend, with PostgreSQL as the database and Amazon S3 for file storage" to:
-> "…built with React.js for the frontend and Node.js/Express for the backend, with MongoDB as the database and Cloudinary as the default object-storage provider (Amazon S3 and local disk pluggable via configuration)."
+> "…built with React.js for the frontend and Node.js/Express for the backend, with MongoDB as the database and Cloudinary as the default object-storage provider (local disk pluggable via configuration)."
 
 Objective (ii): change "combines rule-based MIME type and extension matching with a Random Forest classifier trained on TF-IDF features" to:
 > "combines rule-based MIME-type and extension matching with magic-byte detection and filename keyword tagging, assigning uploaded files into categories including Images, Videos, Documents, PDFs, Audio, Archives, and Code."
@@ -92,7 +92,7 @@ Objective (vi) deployment: "deploy … to cloud infrastructure" is fine; just ma
 
 ### Chapter 2
 
-- **§2.2.2 Cloud Storage:** it currently says S3 is the backend and "the Django application layer provides the folder hierarchy." Change to "Cloudinary is the default object-storage provider (S3 and local disk pluggable), and the Express application layer provides the folder hierarchy, metadata, and intelligent features."
+- **§2.2.2 Cloud Storage:** it currently says S3 is the backend and "the Django application layer provides the folder hierarchy." Change to "Cloudinary is the default object-storage provider (local disk pluggable), and the Express application layer provides the folder hierarchy, metadata, and intelligent features."
 - **§2.2.4 Web Application Architecture:** the Django/DRF paragraphs and the Mangabo/Zammetti "Django + React" framing don't match. Replace the Django/DRF/PostgreSQL paragraphs with Express + Mongoose + MongoDB. You can keep the general REST and React material. Swap the two "full-stack Django + React" textbook citations for Node/Express references, or reframe them as general full-stack background.
 - **§2.4.4 Classification Algorithms — keep the literature, fix the application.** The RF/Das/Llácer Luna review is fine as *related work*. But every "in the proposed system" sentence that claims a trained Random Forest on TF-IDF features must change to the heuristic categoriser, with the trained model listed as future work.
 - **§2.4.5 JWT-Based Authentication:** replace "djangorestframework-simplejwt" and the access+refresh+blacklist detail with your actual scheme: `jsonwebtoken` Bearer access token, bcrypt password hashing, `requireAuth` middleware, role check via `requireRole`. If you did not implement refresh-token rotation/blacklisting, delete that paragraph rather than claim it.
@@ -122,13 +122,13 @@ Objective (vi) deployment: "deploy … to cloud infrastructure" is fine; just ma
 | ML framework | FastAPI | latest |
 | ML libraries | scikit-learn, Pillow, pytesseract, filetype, NumPy | latest |
 | Database | MongoDB | 6+ |
-| Object storage | Cloudinary (default) · AWS S3 · local disk | — |
+| Object storage | Cloudinary (default) · local disk | — |
 | Containerisation | Docker + docker-compose | latest |
 | DB hosting | MongoDB Atlas | — |
 
 **§3.4 System Architecture.** Rewrite from "seven Django services" to the real three-service layout:
 - *Frontend (React/Vite)* → talks to the backend over REST + Socket.IO.
-- *Backend (Express)* → controllers → services → Mongoose models. Services include `storageService` (Cloudinary/S3/local), `mlService` (HTTP client to the ML microservice, with heuristic fallback), `emailService`, sockets.
+- *Backend (Express)* → controllers → services → Mongoose models. Services include `storageService` (Cloudinary/local), `mlService` (HTTP client to the ML microservice, with heuristic fallback), `emailService`, sockets.
 - *ML microservice (FastAPI)* → `/classify`, `/search`, `/ocr`, secured by `x-api-key`, **no database access**.
 Keep the "single responsibility per module" idea, but map it to Express controllers/services, not Django service classes.
 
