@@ -136,8 +136,8 @@ Keep the "single responsibility per module" idea, but map it to Express controll
 
 **§3.5.4 Class Diagram + §3.6 Database Design — replace the entire relational design.** Your seven SQL tables (with `BIGSERIAL`, foreign keys, 3NF, a `ContentIndex` table and a `Category` table) do not exist. The code has **six MongoDB collections**. Replace Tables 3.5–3.12, the ER diagram, and the class diagram with these collections:
 
-- **User** — name, email, password (bcrypt, `genSalt(12)`, hidden by default), **googleId + authProvider (`local`/`google`) for Google OAuth login**, avatar, role (`user`/`admin`), storageQuotaBytes, storageUsedBytes, isActive, lastLoginAt, preferences (theme, notifications), timestamps.
-- **File** — owner (ref User), folder (ref Folder, nullable), name, originalName, mimeType, sizeBytes, provider (`cloudinary`/`s3`/`local`), storageKey, url, thumbnailUrl, category (enum), hash (SHA-256), tags[], extractedText, mlMetadata, views, downloads, isStarred, isTrashed, trashedAt, timestamps. Indexes: text index on (name, tags, extractedText); compound (owner, isTrashed, createdAt); compound (owner, hash).
+- **User** — name, email, password (bcrypt, `genSalt(12)`, hidden by default), avatar, role (`user`/`admin`), storageQuotaBytes, storageUsedBytes, isActive, lastLoginAt, resetPasswordToken + resetPasswordExpires (hashed, single-use), preferences (theme, notifications), timestamps.
+- **File** — owner (ref User), folder (ref Folder, nullable), name, originalName, mimeType, sizeBytes, provider (`cloudinary`/`local`), storageKey, url, thumbnailUrl, category (enum), hash (SHA-256), tags[], extractedText, mlMetadata, views, downloads, isStarred, isTrashed, trashedAt, timestamps. Indexes: text index on (name, tags, extractedText); compound (owner, isTrashed, createdAt); compound (owner, hash).
 - **Folder** — owner (ref User), name, parent (self-ref, nullable), timestamps.
 - **Share** — file (ref File), owner (ref User), sharedWith (ref User, nullable), sharedWithEmail, permission (`view`/`download`/`edit`), isPublic, publicToken (unique, sparse), password (nullable), expiresAt (nullable), accessCount, lastAccessedAt, timestamps.
 - **Notification** — user (ref User), type, message/payload, read flag, timestamps. *(New — not in your current report.)*
@@ -172,7 +172,7 @@ Tick these off:
 - [ ] **Add the admin panel** to scope, features, ER model (role field + admin routes), and the use-case diagram (Admin actor). It's built.
 - [ ] **Add real-time notifications** (Socket.IO, `Notification` collection, `user:<id>` rooms) to architecture, features, and the data model.
 - [ ] **Add recommendations** (activity-based) to the ML/feature list — there's a `recommend` path in the ML integration.
-- [ ] **Add Google OAuth login** to auth, scope, and the User model. The code supports both local (bcrypt) and Google sign-in (`googleId`, `authProvider`, `google-auth-library`). Your report only describes email/password.
+- [x] **Auth is email/password only** (bcrypt + JWT). Google OAuth has been removed from the codebase — there is no `googleId`, `authProvider`, or `google-auth-library`. Your report describing only email/password is correct; do **not** add Google OAuth.
 - [ ] **Add the ML microservice** as a first-class component everywhere architecture is described. It's the most distinctive part of your build and currently absent from the report.
 - [ ] **Fix the category set** to Images, Videos, Documents, PDFs, Audio, Archives, Code (+ Other). Delete "Spreadsheets" as a top-level category.
 - [ ] **Replace every "Random Forest / trained classifier" application claim** with the heuristic categoriser; keep the RF literature as related work + future work.

@@ -14,8 +14,8 @@ if not exist node_modules (
 if not exist .env (
   echo.
   echo  WARNING: backend\.env does not exist.
-  echo  Copy backend\.env.example to backend\.env and fill in SUPABASE_URL,
-  echo  SUPABASE_SERVICE_ROLE_KEY, and JWT_SECRET before continuing.
+  echo  Copy backend\.env.example to backend\.env and fill in MONGO_URI and
+  echo  JWT_SECRET before continuing.
   echo.
   pause
 )
