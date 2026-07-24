@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Cloud, Shield, Sparkles, Share2, Brain, Zap } from 'lucide-react';
+import { Cloud, Shield, Share2, Brain, Zap } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
 
 const features = [
@@ -50,22 +50,13 @@ export default function Landing() {
       </nav>
 
       <section className="px-6 lg:px-12 pt-12 lg:pt-24 pb-20 text-center max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/60 dark:bg-night-900/60 backdrop-blur border border-slate-200 dark:border-night-800 text-sm"
-        >
-          <Sparkles className="w-4 h-4 text-brand-500" />
-          Final-year project — clean architecture, ML, real-time
-        </motion.div>
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-5xl md:text-7xl font-extrabold tracking-tight mt-6"
+          className="text-5xl md:text-7xl font-extrabold tracking-tight"
         >
-          Your files, <span className="bg-clip-text text-transparent bg-gradient-to-r from-brand-500 via-pink-500 to-orange-400">smarter</span>.
+          Your files, smarter.
         </motion.h1>
         <motion.p
           initial={{ opacity: 0 }}
