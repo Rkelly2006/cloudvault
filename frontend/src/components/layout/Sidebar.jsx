@@ -1,21 +1,11 @@
 import { NavLink, Link } from 'react-router-dom';
-import { Shield, Cloud } from 'lucide-react';
+import { Shield } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useAuthStore } from '../../store/authStore';
 import { formatBytes } from '../../utils/format';
 import { primaryLinks, libraryLinks } from './navConfig';
 import IsometricFolder from './IsometricFolder';
-
-/** The CloudVault mark — cloud glyph in a gradient tile (matches the auth pages). */
-export function LogoMark({ className = 'w-9 h-9' }) {
-  return (
-    <div
-      className={`${className} rounded-xl bg-gradient-to-br from-brand-500 to-pink-500 grid place-items-center text-white shadow-md shadow-brand-500/30`}
-    >
-      <Cloud className="w-5 h-5" />
-    </div>
-  );
-}
+import { LogoMark } from '../ui/LogoMark';
 
 const navClass = ({ isActive }) =>
   `nav-item ${isActive ? 'nav-item-active' : 'nav-item-idle'}`;

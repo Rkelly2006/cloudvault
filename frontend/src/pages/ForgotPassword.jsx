@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Cloud, MailCheck, AlertCircle } from 'lucide-react';
+import { MailCheck, AlertCircle } from 'lucide-react';
 import { forgotPassword } from '../api/auth';
+import { LogoMark } from '../components/ui/LogoMark';
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState('');
@@ -33,9 +34,7 @@ export default function ForgotPassword() {
         className="w-full max-w-md"
       >
         <Link to="/" className="flex items-center justify-center gap-2 mb-8">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-pink-500 grid place-items-center text-white shadow-lg shadow-brand-500/30">
-            <Cloud className="w-5 h-5" />
-          </div>
+          <LogoMark className="w-10 h-10" />
           <span className="font-extrabold tracking-tight text-2xl">CloudVault</span>
         </Link>
 

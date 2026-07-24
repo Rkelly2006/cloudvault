@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Shield } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
 import { primaryLinks, libraryLinks } from './navConfig';
-import { LogoMark } from './Sidebar';
+import { LogoMark } from '../ui/LogoMark';
 
 const navClass = ({ isActive }) =>
   `nav-item ${isActive ? 'nav-item-active' : 'nav-item-idle'}`;

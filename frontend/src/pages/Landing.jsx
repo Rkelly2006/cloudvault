@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Cloud, Shield, Share2, Brain, Zap } from 'lucide-react';
+import { Shield, Share2, Brain, Zap } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
+import { LogoMark } from '../components/ui/LogoMark';
 
 const features = [
   {
@@ -32,9 +33,7 @@ export default function Landing() {
     <div className="min-h-screen bg-app-light dark:bg-app-dark">
       <nav className="px-6 lg:px-12 py-5 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-pink-500 grid place-items-center text-white shadow">
-            <Cloud className="w-5 h-5" />
-          </div>
+          <LogoMark />
           <span className="font-extrabold tracking-tight text-xl">CloudVault</span>
         </div>
         <div className="flex items-center gap-3">

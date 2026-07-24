@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Cloud, Download, FileText } from 'lucide-react';
+import { Download, FileText } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { getPublicShare } from '../api/shares';
 import { formatBytes } from '../utils/format';
+import { LogoMark } from '../components/ui/LogoMark';
 
 export default function PublicShare() {
   const { token } = useParams();
@@ -24,9 +25,7 @@ export default function PublicShare() {
         className="card p-8 w-full max-w-lg"
       >
         <div className="flex items-center gap-2 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-pink-500 grid place-items-center text-white">
-            <Cloud className="w-5 h-5" />
-          </div>
+          <LogoMark className="w-10 h-10" />
           <span className="font-extrabold tracking-tight text-xl">CloudVault</span>
         </div>
 
