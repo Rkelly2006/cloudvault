@@ -1,9 +1,16 @@
 import { useState } from 'react';
 import toast from 'react-hot-toast';
+import { Sun, Moon, Monitor } from 'lucide-react';
 import api from '../api/client';
 import { useAuthStore } from '../store/authStore';
 import { useThemeStore } from '../store/themeStore';
 import { formatBytes } from '../utils/format';
+
+const THEME_OPTIONS = [
+  { id: 'light', label: 'Light', icon: Sun },
+  { id: 'dark', label: 'Dark', icon: Moon },
+  { id: 'system', label: 'System', icon: Monitor },
+];
 
 export default function Settings() {
   const user = useAuthStore((s) => s.user);
@@ -43,7 +50,10 @@ export default function Settings() {
 
   return (
     <div className="space-y-6 max-w-3xl">
-      <h1 className="text-2xl md:text-3xl font-bold">Settings</h1>
+      <div>
+        <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Settings</h1>
+        <p className="text-slate-500 mt-1">Manage your profile, appearance, and account.</p>
+      </div>
 
       <section className="card p-6">
         <h2 className="font-semibold mb-4">Profile</h2>
@@ -64,18 +74,18 @@ export default function Settings() {
 
       <section className="card p-6">
         <h2 className="font-semibold mb-4">Appearance</h2>
-        <div className="flex gap-2">
-          {['light', 'dark', 'system'].map((t) => (
+        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-100 dark:bg-night-800">
+          {THEME_OPTIONS.map(({ id, label, icon: Icon }) => (
             <button
-              key={t}
-              onClick={() => setTheme(t)}
-              className={`btn ${
-                theme === t
-                  ? 'bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300 font-medium'
-                  : 'btn-ghost'
+              key={id}
+              onClick={() => setTheme(id)}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition ${
+                theme === id
+                  ? 'bg-white dark:bg-night-900 text-brand-700 dark:text-brand-300 shadow-soft'
+                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              {t.charAt(0).toUpperCase() + t.slice(1)}
+              <Icon className="w-4 h-4" /> {label}
             </button>
           ))}
         </div>
@@ -84,12 +94,14 @@ export default function Settings() {
       <section className="card p-6">
         <h2 className="font-semibold mb-4">Storage</h2>
         <div className="flex items-center justify-between mb-2 text-sm">
-          <span>{formatBytes(user?.storageUsedBytes || 0)} used</span>
+          <span>
+            <strong>{formatBytes(user?.storageUsedBytes || 0)}</strong> used
+          </span>
           <span className="text-slate-500">of {formatBytes(user?.storageQuotaBytes || 0)}</span>
         </div>
-        <div className="h-2 rounded-full bg-slate-200 dark:bg-night-800 overflow-hidden">
+        <div className="h-2 rounded-full bg-slate-100 dark:bg-night-800 overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-brand-500 to-pink-500"
+            className="h-full rounded-full bg-brand-600"
             style={{
               width: `${Math.min(
                 100,

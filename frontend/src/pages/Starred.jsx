@@ -43,7 +43,7 @@ export default function Starred() {
           hint="Star files from My Files to keep them within reach."
         />
       ) : (
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
           {files.map((f) => (
             <FileCard
               key={f._id}
