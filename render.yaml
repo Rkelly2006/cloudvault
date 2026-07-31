@@ -1,0 +1,74 @@
+# Render blueprint for CloudVault.
+# Deploy: push this repo to GitHub, then in Render choose "New +" > "Blueprint"
+# and point it at the repo. Render creates all three services below.
+#
+# IMPORTANT: the three public URLs are assumed to be:
+#   backend : https://cloudvault-backend.onrender.com
+#   ml      : https://cloudvault-ml.onrender.com
+#   frontend: https://cloudvault-frontend.onrender.com
+# If Render assigns different URLs (e.g. a name is taken), update the three
+# URL values below (ML_SERVICE_URL, CLIENT_URL, VITE_API_BASE) to match.
+#
+# Secrets marked "sync: false" are NOT stored in git. Set them in the Render
+# dashboard for each service after the first deploy:
+#   backend : MONGO_URI, JWT_SECRET, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY,
+#             CLOUDINARY_API_SECRET, ML_SERVICE_API_KEY
+#   ml      : ML_SERVICE_API_KEY   (must match the backend's value)
+
+services:
+  # ---------- Python FastAPI ML microservice ----------
+  - type: web
+    name: cloudvault-ml
+    runtime: docker
+    rootDir: ml-service
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ML_SERVICE_API_KEY
+        sync: false
+
+  # ---------- Node/Express backend API ----------
+  - type: web
+    name: cloudvault-backend
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: STORAGE_PROVIDER
+        value: cloudinary
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: ML_SERVICE_URL
+        value: https://cloudvault-ml.onrender.com
+      - key: CLIENT_URL
+        value: https://cloudvault-frontend.onrender.com
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: ML_SERVICE_API_KEY
+        sync: false
+
+  # ---------- React (Vite) static frontend ----------
+  - type: web
+    name: cloudvault-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE
+        value: https://cloudvault-backend.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
